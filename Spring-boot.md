@@ -14,4 +14,29 @@ Spring Boot provides a number of “Starters” that make easy to add jars to yo
 
 To create an executable jar we need to add the spring-boot-maven-plugin to our pom.xml. 
 
+in executable jar you will have META-INF - it will have main class
+Main-Class: org.springframework.boot.loader.JarLauncher
+Start-Class: your class
+`
+example.jar
+ |
+ +-META-INF
+ |  +-MANIFEST.MF
+ +-org
+ |  +-springframework
+ |     +-boot
+ |        +-loader
+ |           +-<spring boot loader classes>
+ +-BOOT-INF
+    +-classes
+    |  +-mycompany
+    |     +-project
+    |        +-YourClasses.class
+    +-lib
+       +-dependency1.jar
+       +-dependency2.jar
+`
+
+SpringApplication will bootstrap our application, starting Spring which will in turn start the auto-configured Tomcat web server. We need to pass Example.class as an argument to the run method to tell SpringApplication which is the primary Spring component. The args array is also passed through to expose any command-line arguments.
+
 
