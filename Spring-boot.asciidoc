@@ -1,4 +1,4 @@
-Spring boot : <br/>
+> Spring boot : <br/>
 * Provide a radically faster and widely accessible getting started experience for all Spring development.
 * Be **opinionated** out of the box, but get out of the way quickly as requirements start to diverge from the defaults.
 * Provide a range of non-functional features that are common to large classes of projects (e.g. embedded servers, security, metrics, health checks, externalized configuration).
@@ -17,7 +17,7 @@ To create an executable jar we need to add the spring-boot-maven-plugin to our p
 in executable jar you will have META-INF - it will have main class
 Main-Class: org.springframework.boot.loader.JarLauncher
 Start-Class: your class
-`
+ `
 example.jar
  |
  +-META-INF
@@ -38,5 +38,10 @@ example.jar
 `
 
 SpringApplication will bootstrap our application, starting Spring which will in turn start the auto-configured Tomcat web server. We need to pass Example.class as an argument to the run method to tell SpringApplication which is the primary Spring component. The args array is also passed through to expose any command-line arguments.
+
+Starters are a set of convenient dependency descriptors that you can include in your application. You get a one-stop-shop for all the Spring and related technology that you need, without having to hunt through sample code and copy paste loads of dependency descriptors.
+
+Developer tools
+Spring Boot includes an additional set of tools that can make the application development experience a little more pleasant. The spring-boot-devtools module can be included in any project to provide additional development-time features. 
 
 
